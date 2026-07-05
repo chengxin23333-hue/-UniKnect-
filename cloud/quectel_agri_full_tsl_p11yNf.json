@@ -1,0 +1,368 @@
+{
+  "profile": {
+    "tslVersion": "1.2.0",
+    "productKey": "p11yNf",
+    "version": "20260604000100000"
+  },
+  "properties": [
+    {
+      "id": 1,
+      "sort": 1,
+      "type": "PROPERTY",
+      "subType": "R",
+      "code": "temperature",
+      "name": "空气温度",
+      "dataType": "FLOAT",
+      "specs": {"min": "-40", "max": "85", "step": "0.1", "unit": "C"},
+      "desc": "AHT20 采集的空气温度"
+    },
+    {
+      "id": 2,
+      "sort": 2,
+      "type": "PROPERTY",
+      "subType": "R",
+      "code": "humidity",
+      "name": "空气湿度",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "100", "step": "0.1", "unit": "%"},
+      "desc": "AHT20 采集的空气相对湿度"
+    },
+    {
+      "id": 3,
+      "sort": 3,
+      "type": "PROPERTY",
+      "subType": "R",
+      "code": "light_raw",
+      "name": "光照值",
+      "dataType": "INT",
+      "specs": {"min": "0", "max": "4095", "step": "1", "unit": "ADC"},
+      "desc": "光敏电阻 ADC 值；本硬件遮光时数值变大"
+    },
+    {
+      "id": 4,
+      "sort": 4,
+      "type": "PROPERTY",
+      "subType": "R",
+      "code": "soil_percent",
+      "name": "土壤湿度",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "100", "step": "0.1", "unit": "%"},
+      "desc": "由土壤湿度传感器原始值换算得到的百分比"
+    },
+    {
+      "id": 5,
+      "sort": 5,
+      "type": "PROPERTY",
+      "subType": "R",
+      "code": "co2_concentration",
+      "name": "二氧化碳浓度",
+      "dataType": "INT",
+      "specs": {"min": "400", "max": "60000", "step": "1", "unit": "ppm"},
+      "desc": "SGP30 估算的二氧化碳浓度"
+    },
+    {
+      "id": 6,
+      "sort": 6,
+      "type": "PROPERTY",
+      "subType": "R",
+      "code": "tvoc_concentration",
+      "name": "TVOC浓度",
+      "dataType": "INT",
+      "specs": {"min": "0", "max": "60000", "step": "1", "unit": "ppb"},
+      "desc": "SGP30 采集的挥发性有机物浓度"
+    },
+    {
+      "id": 7,
+      "sort": 7,
+      "type": "PROPERTY",
+      "subType": "R",
+      "code": "acc_delta",
+      "name": "倾斜震动变化值",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "50", "step": "0.1", "unit": ""},
+      "desc": "三轴加速度相对基准姿态的变化量"
+    },
+    {
+      "id": 8,
+      "sort": 8,
+      "type": "PROPERTY",
+      "subType": "R",
+      "code": "alarm_level",
+      "name": "报警等级",
+      "dataType": "ENUM",
+      "specs": [
+        {"dataType": "ENUM", "name": "正常", "value": "0"},
+        {"dataType": "ENUM", "name": "普通异常", "value": "1"},
+        {"dataType": "ENUM", "name": "严重异常", "value": "2"},
+        {"dataType": "ENUM", "name": "紧急异常", "value": "3"}
+      ],
+      "desc": "0正常，1普通异常，2严重异常，3紧急异常"
+    },
+    {
+      "id": 9,
+      "sort": 9,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "temp_high",
+      "name": "温度高阈值",
+      "dataType": "FLOAT",
+      "specs": {"min": "-40", "max": "85", "step": "0.1", "unit": "C"},
+      "desc": "高于该值触发温度过高报警"
+    },
+    {
+      "id": 10,
+      "sort": 10,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "temp_low",
+      "name": "温度低阈值",
+      "dataType": "FLOAT",
+      "specs": {"min": "-40", "max": "85", "step": "0.1", "unit": "C"},
+      "desc": "低于该值触发温度过低报警"
+    },
+    {
+      "id": 11,
+      "sort": 11,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "humidity_high",
+      "name": "空气湿度高阈值",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "100", "step": "0.1", "unit": "%"},
+      "desc": "高于该值触发空气湿度过高报警"
+    },
+    {
+      "id": 12,
+      "sort": 12,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "humidity_low",
+      "name": "空气湿度低阈值",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "100", "step": "0.1", "unit": "%"},
+      "desc": "低于该值触发空气湿度过低报警"
+    },
+    {
+      "id": 13,
+      "sort": 13,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "light_high",
+      "name": "光照高阈值",
+      "dataType": "INT",
+      "specs": {"min": "0", "max": "4095", "step": "1", "unit": "ADC"},
+      "desc": "本硬件中数值高代表偏暗，超过该值触发光照不足"
+    },
+    {
+      "id": 14,
+      "sort": 14,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "light_low",
+      "name": "光照低阈值",
+      "dataType": "INT",
+      "specs": {"min": "0", "max": "4095", "step": "1", "unit": "ADC"},
+      "desc": "低于该值触发光照过强提示"
+    },
+    {
+      "id": 15,
+      "sort": 15,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "soil_high",
+      "name": "土壤湿度高阈值",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "100", "step": "1", "unit": "%"},
+      "desc": "高于该值触发土壤过湿报警"
+    },
+    {
+      "id": 16,
+      "sort": 16,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "soil_low",
+      "name": "土壤湿度低阈值",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "100", "step": "1", "unit": "%"},
+      "desc": "低于该值触发土壤干燥报警并自动开启水泵"
+    },
+    {
+      "id": 17,
+      "sort": 17,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "co2_high",
+      "name": "二氧化碳浓度高阈值",
+      "dataType": "INT",
+      "specs": {"min": "400", "max": "60000", "step": "50", "unit": "ppm"},
+      "desc": "高于该值触发二氧化碳浓度过高报警"
+    },
+    {
+      "id": 18,
+      "sort": 18,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "co2_low",
+      "name": "二氧化碳浓度低阈值",
+      "dataType": "INT",
+      "specs": {"min": "0", "max": "60000", "step": "50", "unit": "ppm"},
+      "desc": "低于该值触发二氧化碳浓度过低提示"
+    },
+    {
+      "id": 19,
+      "sort": 19,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "tvoc_high",
+      "name": "TVOC浓度高阈值",
+      "dataType": "INT",
+      "specs": {"min": "0", "max": "60000", "step": "10", "unit": "ppb"},
+      "desc": "高于该值触发 TVOC 浓度过高报警"
+    },
+    {
+      "id": 20,
+      "sort": 20,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "tvoc_low",
+      "name": "TVOC浓度低阈值",
+      "dataType": "INT",
+      "specs": {"min": "0", "max": "60000", "step": "10", "unit": "ppb"},
+      "desc": "低于该值触发 TVOC 浓度过低提示，默认不触发"
+    },
+    {
+      "id": 21,
+      "sort": 21,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "tilt_delta",
+      "name": "倾斜阈值",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "50", "step": "0.1", "unit": ""},
+      "desc": "超过该值触发设备姿态异常"
+    },
+    {
+      "id": 22,
+      "sort": 22,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "shake_delta",
+      "name": "震动阈值",
+      "dataType": "FLOAT",
+      "specs": {"min": "0", "max": "50", "step": "0.1", "unit": ""},
+      "desc": "超过该值触发紧急震动异常"
+    },
+    {
+      "id": 23,
+      "sort": 23,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "pump",
+      "name": "水泵开关",
+      "dataType": "BOOL",
+      "specs": [
+        {"dataType": "BOOL", "name": "开启", "value": "true"},
+        {"dataType": "BOOL", "name": "关闭", "value": "false"}
+      ],
+      "desc": "远程或本地手动控制水泵"
+    },
+    {
+      "id": 24,
+      "sort": 24,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "fan",
+      "name": "风扇开关",
+      "dataType": "BOOL",
+      "specs": [
+        {"dataType": "BOOL", "name": "开启", "value": "true"},
+        {"dataType": "BOOL", "name": "关闭", "value": "false"}
+      ],
+      "desc": "远程或本地手动控制风扇"
+    },
+    {
+      "id": 25,
+      "sort": 25,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "fill_light",
+      "name": "补光灯开关",
+      "dataType": "BOOL",
+      "specs": [
+        {"dataType": "BOOL", "name": "开启", "value": "true"},
+        {"dataType": "BOOL", "name": "关闭", "value": "false"}
+      ],
+      "desc": "远程或本地手动控制补光灯"
+    },
+    {
+      "id": 26,
+      "sort": 26,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "audio",
+      "name": "语音报警开关",
+      "dataType": "BOOL",
+      "specs": [
+        {"dataType": "BOOL", "name": "开启", "value": "true"},
+        {"dataType": "BOOL", "name": "关闭", "value": "false"}
+      ],
+      "desc": "控制是否播放语音报警"
+    },
+    {
+      "id": 27,
+      "sort": 27,
+      "type": "PROPERTY",
+      "subType": "RW",
+      "code": "auto_mode",
+      "name": "自动控制开关",
+      "dataType": "BOOL",
+      "specs": [
+        {"dataType": "BOOL", "name": "开启", "value": "true"},
+        {"dataType": "BOOL", "name": "关闭", "value": "false"}
+      ],
+      "desc": "控制是否根据报警状态自动联动水泵、风扇和补光灯"
+    }
+  ],
+  "events": [
+    {
+      "id": 28,
+      "sort": 28,
+      "type": "EVENT",
+      "subType": "WARN",
+      "code": "alarm_event",
+      "name": "农业环境异常事件",
+      "outputData": [
+        {
+          "id": 29,
+          "code": "level",
+          "name": "异常等级",
+          "dataType": "ENUM",
+          "specs": [
+            {"dataType": "ENUM", "name": "普通异常", "value": "1"},
+            {"dataType": "ENUM", "name": "严重异常", "value": "2"},
+            {"dataType": "ENUM", "name": "紧急异常", "value": "3"}
+          ],
+          "desc": "异常事件等级"
+        },
+        {
+          "id": 30,
+          "code": "type",
+          "name": "异常类型",
+          "dataType": "TEXT",
+          "specs": {"length": "64"},
+          "desc": "异常类型，如 TEMP_HIGH、SOIL_DRY、CO2_HIGH"
+        },
+        {
+          "id": 31,
+          "code": "message",
+          "name": "异常说明",
+          "dataType": "TEXT",
+          "specs": {"length": "128"},
+          "desc": "异常事件说明"
+        }
+      ],
+      "desc": "设备检测到环境、气体、土壤或姿态异常时上报"
+    }
+  ],
+  "services": []
+}
